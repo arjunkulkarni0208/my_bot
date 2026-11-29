@@ -17,9 +17,19 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-# uncomment the following section in order to fill in
+find_package(rclpy REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(vision_msgs REQUIRED)
+find_package(cv_bridge REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
+
+install(PROGRAMS
+  scripts/object_detector.py
+  scripts/webcam_publisher.py
+  scripts/man_follower.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

@@ -1,0 +1,109 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="sim_world">
+
+    <!-- Required Gazebo Harmonic System Plugins -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <!-- Enables Lidar and Camera data generation -->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Directional Sun Light -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground Plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Standing Person in front of the robot camera -->
+    <model name="standing_person">
+      <!-- Facing the robot (-X direction) -->
+      <pose>2.5 0 0 0 0 3.14159</pose>
+      <link name="link">
+        <inertial>
+          <pose>0 0 0.05 0 0 0</pose>
+          <mass>80.0</mass>
+          <inertia>
+            <ixx>25.0</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>25.0</iyy>
+            <iyz>0</iyz>
+            <izz>2.5</izz>
+          </inertia>
+        </inertial>
+        <!-- Wide, zero-friction base pad so the person glides upright without tipping over -->
+        <collision name="bottom">
+          <pose>0 0 0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6 0.6 0.02</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.0</mu>
+                <mu2>0.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <!-- Align mesh so person's forward direction is local +X -->
+        <collision name="person">
+          <pose>0 0 0.02 0 0.04 1.5708</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person/3/files/meshes/standing.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.02 0 0.04 1.5708</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person/3/files/meshes/standing.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/man/cmd_vel</topic>
+      </plugin>
+    </model>
+
+  </world>
+</sdf>
