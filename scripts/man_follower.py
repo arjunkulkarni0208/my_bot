@@ -16,8 +16,8 @@ class ManFollowerNode(Node):
         self.declare_parameter('size_deadband', 10.0)    # Pixel tolerance on size_x before moving forward/back
         self.declare_parameter('center_deadband', 20.0)  # Pixel tolerance on center.position.x before turning
         self.declare_parameter('kp_angular', 0.003)      # Angular velocity proportional gain
-        self.declare_parameter('kp_linear', 0.01)       # Linear velocity proportional gain
-        self.declare_parameter('max_linear_speed', 2.0)  # m/s
+        self.declare_parameter('kp_linear', 0.0025)     # Linear velocity proportional gain
+        self.declare_parameter('max_linear_speed', 0.5)  # m/s
         self.declare_parameter('max_angular_speed', 1.0) # rad/s
         self.declare_parameter('lost_timeout', 0.5)      # Stop robot if no person detected for this many seconds
 
